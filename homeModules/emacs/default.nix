@@ -12,6 +12,7 @@
     
     programs.emacs = {
       enable = true;
+      package = pkgs.emacs-pgtk;
       extraPackages = epkgs: with epkgs; [
         doom-themes
 	      doom-modeline
