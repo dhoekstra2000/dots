@@ -53,6 +53,10 @@
 
   # Enable the GNOME Desktop Environment.
   services.displayManager.gdm.enable = true;
+  programs.hyprland = {
+    enable = true;
+    xwayland.enable = true;
+  };
   services.desktopManager.gnome.enable = true;
 
   environment.gnome.excludePackages = with pkgs; [
@@ -150,6 +154,11 @@
     #   wget
     sbctl
   ];
+
+  environment.sessionVariables = {
+    WLR_NO_HARDWARE_CURSORS = "1";
+    NIXOS_OZONE_WL = "1";
+  };
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.

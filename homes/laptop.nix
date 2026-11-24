@@ -27,7 +27,21 @@
     pkgs.inkscape
     pkgs.gnumake
     pkgs.bottles
+    pkgs.kitty
+    pkgs.hyprpolkitagent
+    pkgs.dunst
+    pkgs.hyprlauncher
+    pkgs.nautilus
+    pkgs.xdg-desktop-portal-hyprland
+    pkgs.wl-clipboard
   ];
+
+  wayland.windowManager.hyprland = {
+    enable = true;
+    package = null;
+    portalPackage = null;
+    systemd.enable = false;
+  };
 
   # This hopefully solves the refresh of the apps manu
   xdg = {
