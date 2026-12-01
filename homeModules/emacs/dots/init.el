@@ -191,7 +191,11 @@
   (("C-c w b o" . citar-open-files)
    ("C-c w b O" . citar-open)
    ("C-c w b n" . citar-open-notes)
-   ("C-c w b c" . citar-insert-citation)))
+   ("C-c w b c" . citar-insert-citation))
+  :config
+  (require 'oc-csl)
+  (setq citar-citeproc-csl-style (expand-file-name "chicago-author-date.csl" user-emacs-directory)
+	citar-format-reference-function #'citar-citeproc-format-reference))
 
 (use-package bibtex
   :init
