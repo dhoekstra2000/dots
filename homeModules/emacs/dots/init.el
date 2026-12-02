@@ -168,7 +168,7 @@
   (setq TeX-auto-save t)
   (setq TeX-parse-self t)
   (setq-default TeX-master nil)
-  (setq TeX-view-program-selection '((output-pdf "PDF Tools"))
+  (setq TeX-view-program-selection '((output-pdf "Sioyek"))
 	TeX-source-correlate-mode t)
   
   (add-hook 'TeX-after-compilation-finished-functions #'TeX-revert-document-buffer))
