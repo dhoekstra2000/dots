@@ -195,7 +195,10 @@
   :config
   (require 'oc-csl)
   (setq citar-citeproc-csl-style (expand-file-name "chicago-author-date.csl" user-emacs-directory)
-	citar-format-reference-function #'citar-citeproc-format-reference))
+	citar-format-reference-function #'citar-citeproc-format-reference
+	citar-file-open-functions '(("html" . citar-file-open-external)
+				    ("pdf" . citar-file-open-external)
+				    (t . find-file))))
 
 (use-package bibtex
   :init
