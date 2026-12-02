@@ -2,5 +2,6 @@
 {
   imports = [
     ./emacs
+    ./hyprland
   ];
 }
