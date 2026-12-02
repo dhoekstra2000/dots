@@ -68,6 +68,10 @@
     languagePacks = [ "en-GB" "nl" ];
   };
 
+  programs.sioyek = {
+    enable = true;
+  };
+
   programs.devenv = {
     enable = true;
     enableBashIntegration = true;
