@@ -30,6 +30,7 @@
   ];
 
   my-hyprland.enable = true;
+  my-noctalia.enable = true;
 
   # This hopefully solves the refresh of the apps manu
   xdg = {
