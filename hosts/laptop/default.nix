@@ -63,6 +63,13 @@
       name = "Adwaita";
       package = pkgs.adwaita-icon-theme;
     };
+    settings = {
+      cursor = {
+        size = 24;
+        theme = "Adwaita";
+      };
+      output.scale = 1.25;
+    };
   };
 
   services.gnome.gnome-keyring.enable = true;
