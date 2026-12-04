@@ -52,6 +52,11 @@
   };
 
   # Enable the GNOME Desktop Environment.
+  programs.noctalia = {
+    enable = true;
+    recommendedServices.enable = true;
+  };
+
   services.displayManager.noctalia-greeter = {
     enable = true;
     cursorTheme = {
@@ -59,6 +64,8 @@
       package = pkgs.adwaita-icon-theme;
     };
   };
+
+  services.gnome.gnome-keyring.enable = true;
 
   programs.hyprland = {
     enable = true;
