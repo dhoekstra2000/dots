@@ -1,6 +1,9 @@
 [bar.default]
 start = [ "launcher", "workspaces" ]
 
+[location]
+auto_locate = true
+
 [lockscreen]
 transition = [ "fade" ]
 
@@ -43,13 +46,16 @@ widget_order = [ "lockscreen-login-box@eDP-1" ]
         show_unlock_hint = true
         show_weather = true
 
+[nightlight]
+enabled = true
+
 [shell]
 settings_show_advanced = false
 
 [theme]
 builtin = "Catppuccin"
 community_palette = "Oxocarbon"
-mode = "dark"
+mode = "auto"
 source = "builtin"
 wallpaper_scheme = "m3-content"
 

@@ -12,6 +12,16 @@
       pkgs.wl-clipboard
     ];
 
+    home.pointerCursor = {
+      enable = true;
+      package = pkgs.adwaita-icon-theme;
+      name = "Adwaita";
+      size = 24;
+      dotIcons.enable = true;
+      gtk.enable = true;
+      hyprcursor.enable = true;
+    };
+
     wayland.windowManager.hyprland = {
       enable = true;
       package = null;
