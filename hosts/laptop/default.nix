@@ -52,7 +52,14 @@
   };
 
   # Enable the GNOME Desktop Environment.
-  services.displayManager.noctalia-greeter.enable = true;
+  services.displayManager.noctalia-greeter = {
+    enable = true;
+    cursorTheme = {
+      name = "Adwaita";
+      package = pkgs.adwaita-icon-theme;
+    };
+  };
+
   programs.hyprland = {
     enable = true;
     withUWSM = true;
