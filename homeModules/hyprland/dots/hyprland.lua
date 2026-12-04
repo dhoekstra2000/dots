@@ -286,7 +286,6 @@ hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", actio
 hl.bind(mainMod .. " + D", function() set_workspace_layout("dwindle") end)
 hl.bind(mainMod .. " + M", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 hl.bind(mainMod .. " + Shift + M", function() set_workspace_layout("monocle") end)
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(ipc .. "panel-toggle launcher"))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
@@ -302,6 +301,10 @@ hl.bind(mainMod .. " + Shift + H",  hl.dsp.window.swap({ direction = "left" }))
 hl.bind(mainMod .. " + Shift + L", hl.dsp.window.swap({ direction = "right" }))
 hl.bind(mainMod .. " + Shift + K",    hl.dsp.window.swap({ direction = "up" }))
 hl.bind(mainMod .. " + Shift + J",  hl.dsp.window.swap({ direction = "down" }))
+
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(fileManager))
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("emacsclient -c"))
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("firefox"))
 
 hl.bind(mainMod .. " + Ctrl + Q", hl.dsp.exec_cmd(ipc .. "panel-toggle session"))
 
