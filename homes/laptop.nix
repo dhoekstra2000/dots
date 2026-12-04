@@ -27,6 +27,7 @@
     pkgs.inkscape
     pkgs.gnumake
     pkgs.bottles
+    pkgs.spotify
   ];
 
   my-hyprland.enable = true;
