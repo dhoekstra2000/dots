@@ -14,7 +14,7 @@
       enable = true;
       package = pkgs.emacs-pgtk;
       extraPackages = epkgs: with epkgs; [
-        doom-themes
+        catppuccin-theme
 	      doom-modeline
         evil
         evil-collection

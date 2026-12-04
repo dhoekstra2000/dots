@@ -47,9 +47,9 @@
   :config
   (setq recentf-max-saved-items 50))
 
-(use-package doom-themes
+(use-package catppuccin-theme
   :config
-  (load-theme 'doom-one t))
+  (load-theme 'catppuccin t))
 
 (use-package doom-modeline
   :config
