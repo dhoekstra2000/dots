@@ -16,5 +16,9 @@
     xdg.configFile = {
       "noctalia/noctalia-config.toml".source = ./dots/noctalia-config.toml;
     };
+
+    xdg.dataFile = {
+      "noctalia/wallpaper.jpg".source = ./dots/2026-07-08_15-40-49.jpg;
+    };
   };
 }

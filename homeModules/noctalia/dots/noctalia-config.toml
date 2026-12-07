@@ -10,21 +10,79 @@ transition = [ "fade" ]
 [lockscreen_widgets]
 enabled = false
 schema_version = 2
-widget_order = [ "lockscreen-login-box@eDP-1" ]
+widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-login-box@DP-3", "lockscreen-login-box@WAYLAND-1" ]
 
     [lockscreen_widgets.grid]
     cell_size = 16
     major_interval = 4
     visible = true
 
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-3"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1024.0
+    cy = 1006.4000244140625
+    output = "DP-3"
+    placement_height = 1152.0
+    placement_width = 2048.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-3".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@WAYLAND-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 512.0
+    cy = 394.0
+    output = "WAYLAND-1"
+    placement_height = 576.0
+    placement_width = 1024.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@WAYLAND-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
     box_height = 196.0
     box_width = 810.0
-    cx = 800.0
-    cy = 818.0
+    cx = 768.00006103515625
+    cy = 785.280029296875
     output = "eDP-1"
-    placement_height = 1000.0
-    placement_width = 1600.0
+    placement_height = 960.0
+    placement_width = 1536.0
     rotation = 0.0
     type = "login_box"
 
@@ -62,14 +120,20 @@ wallpaper_scheme = "m3-content"
     [theme.templates]
     builtin_ids = [ "hyprland", "kitty" ]
 
-[wallpaper.default]
-path = "/home/douwe/Pictures/IJslandFotoAlbum/07-08/2026-07-08_15-40-52.jpg"
+[wallpaper]
+directory = "/home/douwe/.local/share/noctalia"
 
-[wallpaper.last]
-path = "/home/douwe/Pictures/IJslandFotoAlbum/07-08/2026-07-08_15-40-52.jpg"
+    [wallpaper.default]
+    path = "/home/douwe/.local/share/noctalia/wallpaper.jpg"
 
-[wallpaper.monitors.eDP-1]
-path = "/home/douwe/Pictures/IJslandFotoAlbum/07-08/2026-07-08_15-40-52.jpg"
+    [wallpaper.last]
+    path = "/home/douwe/.local/share/noctalia/wallpaper.jpg"
+
+    [wallpaper.monitors.DP-3]
+    path = "/home/douwe/.local/share/noctalia/wallpaper.jpg"
+
+    [wallpaper.monitors.eDP-1]
+    path = "/home/douwe/.local/share/noctalia/wallpaper.jpg"
 
 [widget.media]
 hide_when_no_media = true
