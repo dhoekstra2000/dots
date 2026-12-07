@@ -89,8 +89,8 @@ hl.env("HYPRCURSOR_SIZE", "24")
 ---- LOOK AND FEEL ----
 -----------------------
 
-local noctalia = require("noctalia")
-if noctalia then
+local hasnoctalia,noctalia = pcall(require, "noctalia")
+if hasnoctalia then
     noctalia.apply_theme()
 end
 
