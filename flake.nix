@@ -11,7 +11,7 @@
       url = "github:NixOS/nixos-hardware";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    luciole.url = "github:noctalia-dev/luciole/cachix";
+    luciole.url = "github:noctalia-dev/luciole";
   };
 
   outputs =

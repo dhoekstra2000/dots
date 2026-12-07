@@ -20,5 +20,14 @@
     xdg.dataFile = {
       "noctalia/wallpaper.jpg".source = ./dots/2026-07-08_15-40-49.jpg;
     };
+
+    home.packages = [
+      (pkgs.writeShellApplication {
+        name = "noctalia-theme-switch-hook.sh";
+        text = ''
+emacsclient -e '(dh/toggle-cp-light-dark-mode)'
+'';
+      })
+    ];
   };
 }

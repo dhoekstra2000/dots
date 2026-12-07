@@ -1,6 +1,9 @@
 [bar.default]
 start = [ "launcher", "workspaces" ]
 
+[hooks]
+theme_mode_changed = "noctalia-theme-switch-hook.sh"
+
 [location]
 auto_locate = true
 
@@ -10,7 +13,7 @@ transition = [ "fade" ]
 [lockscreen_widgets]
 enabled = false
 schema_version = 2
-widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-login-box@DP-3", "lockscreen-login-box@WAYLAND-1" ]
+widget_order = [ "lockscreen-login-box@eDP-1" ]
 
     [lockscreen_widgets.grid]
     cell_size = 16
@@ -78,11 +81,11 @@ widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-login-box@DP-3", "loc
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
     box_height = 196.0
     box_width = 810.0
-    cx = 768.00006103515625
-    cy = 785.280029296875
+    cx = 1024.0
+    cy = 1047.0399169921875
     output = "eDP-1"
-    placement_height = 960.0
-    placement_width = 1536.0
+    placement_height = 1280.0
+    placement_width = 2048.0
     rotation = 0.0
     type = "login_box"
 
@@ -118,22 +121,22 @@ source = "builtin"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
-    builtin_ids = [ "hyprland", "kitty", "luciole" ]
+    builtin_ids = [ "hyprland", "kitty" ]
 
 [wallpaper]
 directory = "/home/douwe/.local/share/noctalia"
 
     [wallpaper.default]
-    path = "/home/douwe/.local/share/noctalia/wallpaper.jpg"
+    path = "/home/douwe/Pictures/IJslandFotoAlbum/07-08/2026-07-08_15-40-52.jpg"
 
     [wallpaper.last]
-    path = "/home/douwe/.local/share/noctalia/wallpaper.jpg"
+    path = "/home/douwe/Pictures/IJslandFotoAlbum/07-08/2026-07-08_15-40-52.jpg"
 
     [wallpaper.monitors.DP-3]
     path = "/home/douwe/.local/share/noctalia/wallpaper.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/douwe/.local/share/noctalia/wallpaper.jpg"
+    path = "/home/douwe/Pictures/IJslandFotoAlbum/07-08/2026-07-08_15-40-52.jpg"
 
 [widget.media]
 hide_when_no_media = true

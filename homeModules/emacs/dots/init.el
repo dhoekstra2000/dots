@@ -49,6 +49,13 @@
 
 (use-package catppuccin-theme
   :config
+  (defun dh/toggle-cp-light-dark-mode ()
+    "Change between light and dark catppuccin themes"
+    (interactive)
+    (cond
+     ((eq catppuccin-flavor 'mocha) (setq catppuccin-flavor 'latte))
+     ((eq catppuccin-flavor 'latte) (setq catppuccin-flavor 'mocha)))
+    (catppuccin-reload))
   (load-theme 'catppuccin t))
 
 (use-package doom-modeline
