@@ -11,7 +11,7 @@
       url = "github:NixOS/nixos-hardware";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    luciole.url = "github:noctalia-dev/luciole";
+    luciole.url = "github:noctalia-dev/luciole/cachix";
   };
 
   outputs =
@@ -53,6 +53,8 @@
 
           "douwe@uu" = home-manager.lib.homeManagerConfiguration {
             inherit pkgs;
+
+            extraSpecialArgs = { inherit inputs; };
             
             modules = [ ./homes/uu.nix ];
           };

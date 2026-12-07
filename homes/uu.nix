@@ -32,6 +32,7 @@
     pkgs.pdf4qt
     pkgs.inkscape
     pkgs.tor-browser
+    pkgs.bitwarden-desktop
   ];
 
   # This hopefully solves the refresh of the apps manu
@@ -39,6 +40,16 @@
     enable = true;
     mime.enable = true;
   };
+
+
+  my-hyprland.enable = true;
+  wayland.windowManager.hyprland = {
+    enable = lib.mkForce true;
+    package = lib.mkForce pkgs.hyprland;
+    systemd.enable = lib.mkForce true;
+  };
+  
+  my-noctalia.enable = true;
 
   programs.git = {
     enable = true;
@@ -75,6 +86,14 @@
 
   programs.devenv.enable = true;
   
+  nix = {
+    package = pkgs.nix;
+    settings = {
+      extra-substituters = [ "https://noctalia.cachix.org" ];
+      extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
+    };
+  };
+
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
 }
