@@ -1,4 +1,17 @@
 [bar.default]
+end = [
+    "media",
+    "tray",
+    "notifications",
+    "clipboard",
+    "network",
+    "bluetooth",
+    "volume",
+    "widget",
+    "battery",
+    "control-center",
+    "session"
+]
 start = [ "launcher", "workspaces" ]
 
 [hooks]
@@ -110,6 +123,9 @@ widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-login-box@DP-3", "loc
 [nightlight]
 enabled = true
 
+[plugins]
+enabled = [ "omerfuyar/screen-control", "noctalia/bitwarden" ]
+
 [shell]
 settings_show_advanced = false
 
@@ -143,3 +159,6 @@ hide_when_no_media = true
 
 [widget.network]
 show_label = false
+
+[widget.widget]
+type = "omerfuyar/screen-control:widget"

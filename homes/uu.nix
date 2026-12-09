@@ -32,7 +32,7 @@
     pkgs.pdf4qt
     pkgs.inkscape
     pkgs.tor-browser
-    pkgs.bitwarden-desktop
+    pkgs.bitwarden-cli
   ];
 
   # This hopefully solves the refresh of the apps manu
