@@ -56,6 +56,13 @@
      ((eq catppuccin-flavor 'mocha) (setq catppuccin-flavor 'latte))
      ((eq catppuccin-flavor 'latte) (setq catppuccin-flavor 'mocha)))
     (catppuccin-reload))
+  (if (executable-find "noctalia")
+      (let ((theme-mode
+	     (string-trim (shell-command-to-string "noctalia msg theme-mode-get"))))
+	(if (string= theme-mode "light")
+	    (setq catppuccin-flavor 'latte)
+	  nil))
+    nil)
   (load-theme 'catppuccin t))
 
 (use-package doom-modeline
