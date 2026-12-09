@@ -52,6 +52,7 @@
   (defun dh/noctalia-load-theme ()
     "Load theme based on noctalia theme mode"
     (interactive)
+    (mapc #'disable-theme custom-enabled-themes)
     (if (executable-find "noctalia")
 	(let ((theme-mode
  	       (string-trim (shell-command-to-string "noctalia msg theme-mode-get"))))
