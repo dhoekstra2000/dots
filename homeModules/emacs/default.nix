@@ -16,6 +16,7 @@
       extraPackages = epkgs: with epkgs; [
         catppuccin-theme
 	      doom-modeline
+        doom-themes
         evil
         evil-collection
         evil-escape

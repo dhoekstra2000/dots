@@ -114,9 +114,9 @@ enabled = true
 settings_show_advanced = false
 
 [theme]
-builtin = "Dracula"
+builtin = "Gruvbox"
 community_palette = "Oxocarbon"
-mode = "dark"
+mode = "auto"
 source = "builtin"
 wallpaper_scheme = "m3-content"
 

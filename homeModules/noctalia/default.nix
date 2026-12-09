@@ -25,7 +25,7 @@
       (pkgs.writeShellApplication {
         name = "noctalia-theme-switch-hook.sh";
         text = ''
-emacsclient -e '(dh/toggle-cp-light-dark-mode)'
+emacsclient -e '(dh/noctalia-load-theme)'
 '';
       })
     ];

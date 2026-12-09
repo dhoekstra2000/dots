@@ -47,23 +47,19 @@
   :config
   (setq recentf-max-saved-items 50))
 
-(use-package catppuccin-theme
+(use-package doom-themes
   :config
-  (defun dh/toggle-cp-light-dark-mode ()
-    "Change between light and dark catppuccin themes"
+  (defun dh/noctalia-load-theme ()
+    "Load theme based on noctalia theme mode"
     (interactive)
-    (cond
-     ((eq catppuccin-flavor 'mocha) (setq catppuccin-flavor 'latte))
-     ((eq catppuccin-flavor 'latte) (setq catppuccin-flavor 'mocha)))
-    (catppuccin-reload))
-  (if (executable-find "noctalia")
-      (let ((theme-mode
-	     (string-trim (shell-command-to-string "noctalia msg theme-mode-get"))))
-	(if (string= theme-mode "light")
-	    (setq catppuccin-flavor 'latte)
-	  nil))
-    nil)
-  (load-theme 'catppuccin t))
+    (if (executable-find "noctalia")
+	(let ((theme-mode
+ 	       (string-trim (shell-command-to-string "noctalia msg theme-mode-get"))))
+ 	  (if (string= theme-mode "light")
+ 	      (load-theme 'doom-gruvbox-light t)
+	    (load-theme 'doom-gruvbox t)))
+      nil))
+  (dh/noctalia-load-theme))
 
 (use-package doom-modeline
   :config
