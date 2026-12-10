@@ -54,12 +54,21 @@
     (interactive)
     (mapc #'disable-theme custom-enabled-themes)
     (if (executable-find "noctalia")
-	(let ((theme-mode
+	(let ((theme-name (nth 1 (string-split
+				  (string-trim
+				   (shell-command-to-string "noctalia msg color-scheme-get")) " ")))
+	      (theme-mode
  	       (string-trim (shell-command-to-string "noctalia msg theme-mode-get"))))
- 	  (if (string= theme-mode "light")
- 	      (load-theme 'doom-gruvbox-light t)
-	    (load-theme 'doom-gruvbox t)))
-      nil))
+	  (cond
+	   ((and (string= theme-name "Gruvbox") (string= theme-mode "light"))
+	    (load-theme 'doom-gruvbox-light t))
+	   ((and (string= theme-name "Gruvbox") (string= theme-mode "dark"))
+	    (load-theme 'doom-gruvbox t))
+	   ((and (string= theme-name "Nord") (string= theme-mode "light"))
+	    (load-theme 'doom-nord-light t))
+	   ((and (string= theme-name "Nord") (string= theme-mode "dark"))
+	    (load-theme 'doom-nord t)))
+      nil)))
   (dh/noctalia-load-theme))
 
 (use-package doom-modeline
