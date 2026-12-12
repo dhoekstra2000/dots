@@ -11,7 +11,11 @@
     ];
 
   # Nix settings
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings = {
+    experimental-features = [ "nix-command" "flakes" ];
+    extra-substituters = [ "https://noctalia.cachix.org" ];
+    extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
+  };
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.limine = {
@@ -59,16 +63,12 @@
 
   services.displayManager.noctalia-greeter = {
     enable = true;
-    cursorTheme = {
-      name = "Adwaita";
-      package = pkgs.adwaita-icon-theme;
-    };
     settings = {
       cursor = {
         size = 24;
         theme = "Adwaita";
       };
-      output.scale = 1.25;
+      output.scale = 1.5;
     };
   };
 
@@ -149,6 +149,7 @@
     #   vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     #   wget
     sbctl
+    adwaita-icon-theme
   ];
 
   environment.sessionVariables = {
@@ -198,5 +199,4 @@
   #
   # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
   system.stateVersion = "26.05"; # Did you read the comment?
-
 }

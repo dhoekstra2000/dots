@@ -11,7 +11,18 @@
       url = "github:NixOS/nixos-hardware";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    luciole.url = "github:noctalia-dev/luciole";
+    noctalia = {
+      url = "github:noctalia-dev/noctalia";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    noctalia-greeter = {
+      url = "github:noctalia-dev/noctalia-greeter";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    luciole = {
+      url = "github:noctalia-dev/luciole";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -32,8 +43,9 @@
           dlaptop = lib.nixosSystem {
   	        system = "x86_64-linux";
   	        modules = [
-    	        ./hosts/laptop
+              inputs.noctalia-greeter.nixosModules.default
               nixos-hardware.nixosModules.lenovo-ideapad-16ach6
+    	        ./hosts/laptop
   	        ];
 	        };
         };
@@ -48,7 +60,10 @@
 
             extraSpecialArgs = { inherit inputs; };
             
-            modules = [ ./homes/laptop.nix ];
+            modules = [
+              inputs.noctalia.homeModules.default
+              ./homes/laptop.nix
+            ];
           };
 
           "douwe@uu" = home-manager.lib.homeManagerConfiguration {
