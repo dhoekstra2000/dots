@@ -52,6 +52,8 @@
         homeConfigurations = {
           "douwe@desktop" = home-manager.lib.homeManagerConfiguration {
             inherit pkgs;
+
+            extraSpecialArgs = { inherit inputs; };
             
             modules = [ ./homes/desktop.nix ];
           };
