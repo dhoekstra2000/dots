@@ -37,6 +37,7 @@
        	  ddesktop = lib.nixosSystem {
   	        system = "x86_64-linux";
   	        modules = [
+              inputs.noctalia-greeter.nixosModules.default
     	        ./hosts/desktop
   	        ];
 	        };

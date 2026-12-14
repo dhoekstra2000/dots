@@ -21,10 +21,12 @@
   # The home.packages option allows you to install Nix packages into your
   # environment.
   home.packages = [
+    pkgs.elan
     pkgs.iosevka
     pkgs.cascadia-code
-    pkgs.hydrapaper
     pkgs.tor-browser
+    (pkgs.callPackage ../customPackages/savingfunds.nix {})
+    pkgs.bitwarden-desktop
   ];
 
   # This hopefully solves the refresh of the apps manu
@@ -40,17 +42,25 @@
         name = "Douwe Hoekstra";
         email = "dev@dhoekstra.xyz";
       };
+      pull.rebase = true;
       init.defaultBranch = "main";
     };
   };
 
   my-emacs.enable = true;
 
+  my-hyprland.enable = true;
+  my-noctalia.enable = true;
+
   programs.texlive = {
     enable = true;
     extraPackages = tpkgs: {
       inherit (tpkgs) scheme-full;
     };
+  };
+
+  programs.vscodium = {
+    enable = true;
   };
 
   programs.thunderbird = {

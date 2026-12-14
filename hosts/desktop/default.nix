@@ -56,12 +56,29 @@
   };
 
   # Enable the GNOME Desktop Environment.
-  services.displayManager.gdm.enable = true;
-  services.desktopManager.gnome.enable = true;
-  services.gnome.core-apps.enable = false;
-  environment.gnome.excludePackages = with pkgs; [
-    gnome-tour
-  ];  
+  programs.noctalia = {
+    enable = true;
+    recommendedServices.enable = true;
+  };
+
+  services.displayManager.noctalia-greeter = {
+    enable = true;
+    settings = {
+      cursor = {
+        size = 24;
+        theme = "Adwaita";
+      };
+      output.scale = 1.5;
+    };
+  };
+
+  services.gnome.gnome-keyring.enable = true;
+
+  programs.hyprland = {
+    enable = true;
+    withUWSM = true;
+    xwayland.enable = true;
+  };
 
   # Configure keymap in X11
   services.xserver.xkb = {
