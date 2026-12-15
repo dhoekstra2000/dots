@@ -1,5 +1,4 @@
 ;; -*- lexical-binding: t; -*-
-
 (use-package emacs
   :config
   (setq custom-file (expand-file-name "custom.el" user-emacs-directory))
@@ -408,3 +407,14 @@
   (setq citar-org-roam-note-title-template "${author editor} - ${title}")
   (setq citar-org-roam-capture-template-key "r")
   (citar-org-roam-mode))
+
+(use-package lsp-ltex-plus
+  :defer t
+  :init
+  (lsp-ltex-plus-enable-for-modes))
+
+(use-package flymake
+  :bind
+  (:map evil-normal-state-map
+	("]d" . flymake-goto-next-error)
+	("[d" . flymake-goto-prev-error)))

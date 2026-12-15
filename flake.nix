@@ -56,7 +56,10 @@
 
             extraSpecialArgs = { inherit inputs; };
             
-            modules = [ ./homes/desktop.nix ];
+            modules = [
+              inputs.noctalia.homeModules.default
+              ./homes/desktop.nix
+            ];
           };
           "douwe@laptop" = home-manager.lib.homeManagerConfiguration {
             inherit pkgs;
@@ -74,7 +77,10 @@
 
             extraSpecialArgs = { inherit inputs; };
             
-            modules = [ ./homes/uu.nix ];
+            modules = [
+              inputs.noctalia.homeModules.default
+              ./homes/uu.nix
+            ];
           };
         };
       };

@@ -8,6 +8,8 @@
     home.packages = with pkgs; [
       imagemagick
       sqlite
+      ltex-ls-plus
+      diction
     ];
     
     programs.emacs = {
@@ -40,6 +42,9 @@
         citar
         citar-org-roam
         biblio
+        lsp-ltex-plus
+        writegood-mode
+        smog
       ];
     };
 
