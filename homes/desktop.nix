@@ -49,6 +49,7 @@
 
   my-emacs.enable = true;
   my-claude-code.enable = true;
+  my-autoformalize.enable = true;
 
   my-hyprland.enable = true;
   my-noctalia.enable = true;
