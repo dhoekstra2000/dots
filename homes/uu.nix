@@ -51,6 +51,8 @@
   
   my-noctalia.enable = true;
 
+  my-autoformalize.enable = true;
+
   programs.git = {
     enable = true;
     settings = {
