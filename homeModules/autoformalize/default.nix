@@ -12,7 +12,7 @@ in
     my-autoformalize.enable = lib.mkEnableOption "Enable Claude Code Autoformalize Suite";
   };
 
-  config = lib.mkIf config.my-claude-code.enable
+  config = lib.mkIf config.my-autoformalize.enable
     {
       home.packages = with pkgs; [
         elan
