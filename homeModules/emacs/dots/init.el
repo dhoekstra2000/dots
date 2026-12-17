@@ -410,11 +410,14 @@
 
 (use-package lsp-ltex-plus
   :defer t
+  :custom
+  (lsp-ltex-plus-diagnostics-provider 'flycheck)
+  (lsp-ltex-plus-language "en-GB")
   :init
   (lsp-ltex-plus-enable-for-modes))
 
-(use-package flymake
-  :bind
-  (:map evil-normal-state-map
-	("]d" . flymake-goto-next-error)
-	("[d" . flymake-goto-prev-error)))
+(use-package flycheck
+  :custom
+  (flycheck-chktex-extra-flags '("-n3"))
+  :config
+  (add-hook 'after-init-hook #'global-flycheck-mode))

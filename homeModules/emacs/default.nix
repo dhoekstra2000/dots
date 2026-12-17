@@ -10,6 +10,8 @@
       sqlite
       ltex-ls-plus
       diction
+      ripgrep
+      fd
     ];
     
     programs.emacs = {
@@ -45,6 +47,7 @@
         lsp-ltex-plus
         writegood-mode
         smog
+        flycheck
       ];
     };
 
