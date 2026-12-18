@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: theorem-and-its-steps
+expected_outcome: |
+  A compiled LaTeX document covering IsIsotopy, the step lemmas and Theorem 1.1 of InverseFunctionTheorem.lean, with the flow existence theorem quoted precisely without proof, an overview with a dependency diagram or table, textbook-style proofs following the Lean route, and a detailed appendix.

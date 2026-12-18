@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: single-small-file
+expected_outcome: |
+  A compiled LaTeX document covering both theorems of Volterra.lean (the iterated Volterra bound and invertibility of 1 - V), with an overview including their dependency, faithful statements, textbook-style proofs that follow the Lean proofs (induction on n; max(M,0) trick; some power of V has norm < 1; geometric sum factorization), and an appendix with all details.

@@ -1,0 +1,136 @@
+% Skeleton for an exposition of Lean code. Copy, rename, and fill in.
+% Compiles with pdflatex; all Lean identifiers go through \lean{...} so no Unicode is needed
+% in the source outside of comments.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.8cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs,longtable,array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{xcolor}
+\PassOptionsToPackage{obeyspaces}{url}
+\usepackage[colorlinks,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+
+% --- Theorem environments (one shared counter per section) -------------------------------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{fact}[theorem]{Fact} % results quoted without proof (library, or project code outside the scope)
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{convention}{Convention}
+% All environments share the counter `theorem'; tell cleveref which name goes with which
+% environment, so that \cref{lem:foo} prints ``Lemma'' and not ``Theorem''. Extend this list
+% when adding an environment.
+\AddToHook{env/proposition/begin}{\crefalias{theorem}{proposition}}
+\AddToHook{env/lemma/begin}{\crefalias{theorem}{lemma}}
+\AddToHook{env/corollary/begin}{\crefalias{theorem}{corollary}}
+\AddToHook{env/fact/begin}{\crefalias{theorem}{fact}}
+\crefname{fact}{Fact}{Facts}
+\AddToHook{env/definition/begin}{\crefalias{theorem}{definition}}
+\AddToHook{env/example/begin}{\crefalias{theorem}{example}}
+\AddToHook{env/remark/begin}{\crefalias{theorem}{remark}}
+
+% --- Links to the formalization -----------------------------------------------------------
+% \lean{Namespace.decl_name}: a Lean identifier or file path in running text or tables. It can
+% break across lines after . _ / and :, so long names do not overflow. Its argument is printed
+% verbatim: macros inside it are NOT expanded, and it must be ASCII (describe other characters
+% in words). Not for use inside math mode; in section titles write \texorpdfstring{\lean{..}}{..}.
+\DeclareUrlCommand\leanurl{\def\UrlFont{\ttfamily\upshape}\def\UrlBreaks{\do\.\do\_\do\/\do\:}\def\UrlBigBreaks{}}
+\DeclareRobustCommand{\lean}{\leanurl}
+% \leanref{Namespace.decl_name}{File.lean:42}: tag placed right after the opening of a statement,
+% tying it to its formal counterpart. Sits flush right on the heading line if it fits, else on
+% a line of its own. For a statement backed by several declarations, list them in the first
+% argument separated by ", ". For an unnamed `example`, write (example) as the name.
+\newcommand{\leanref}[2]{\leavevmode{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil
+  {\upshape\footnotesize\color{black!55}[\lean{#1}, \lean{#2}]}%
+  \parfillskip=0pt \finalhyphendemerits=0 \par}\noindent\ignorespaces}
+% \details{sec:app-foo}: pointer at the end of a main-text proof to its fully detailed version.
+\newcommand{\details}[1]{\emph{Full details: \cref{#1}.}}
+% Marks a statement whose Lean proof is incomplete (contains sorry) or is an axiom.
+\newcommand{\unproved}{\textcolor{red!70!black}{\textbf{[not proved in the formalization]}}}
+
+% --- Notation: define every recurring symbol once, here -----------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+
+\title{TITLE: the mathematics, not the file name}
+\author{An exposition of the Lean formalization \lean{Project/Path.lean}}
+\date{Generated from commit \lean{abc1234} on DATE}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two to four sentences: what is proved, and that this text is a natural-language rendering of
+the named Lean development (which parts), written so that it can be read without Lean.
+\end{abstract}
+
+\tableofcontents
+
+%===========================================================================================
+\section{Overview}\label{sec:overview}
+%===========================================================================================
+% What is proved and why it matters; the strategy in a few paragraphs; what is taken from the
+% library versus built here; anything unproved.
+
+\subsection{Main results}
+\subsection{Strategy}
+\subsection{Logical structure}\label{sec:dependencies}
+% Dependency diagram (scripts/lean_outline.py --tikz) and/or table, and prose explaining
+% *how* each dependency is used.
+\subsection{Setting and conventions}\label{sec:conventions}
+% Brief. Only notation and conventions that are not standard, or that affect the meaning of
+% a statement. No definitions of standard notions, no formalization status.
+
+%===========================================================================================
+\section{FIRST MATHEMATICAL SECTION}\label{sec:first}
+%===========================================================================================
+% Definitions, statements and textbook-style proofs, in dependency order.
+%
+% \begin{lemma}[Optional descriptive name]\label{lem:foo}
+% \leanref{MoserTrick.foo}{Flow/Foo.lean:21}
+% Statement.
+% \end{lemma}
+% \begin{proof}
+% Textbook-level argument. \details{app:foo}
+% \end{proof}
+% (If the proof ends in a display, put \details on a \noindent line after the proof.)
+
+%===========================================================================================
+\appendix
+\section{Detailed proofs}\label{app:details}
+%===========================================================================================
+% One subsection per statement of the main text (same order, back-reference to it), plus the
+% auxiliary statements that the main text omitted. Every step of the formal proof accounted for.
+%
+% \subsection{Proof of \texorpdfstring{\cref{lem:foo}}{Lemma 2.1} in detail}\label{app:foo}
+
+\section{Formalization notes}\label{app:formalization}
+% How mathematical objects are encoded, where the encoding differs from the textbook
+% formulation, and library results used (with their Lean names).
+
+\section{Correspondence table}\label{app:table}
+% {\small
+% \begin{longtable}{@{}p{0.18\textwidth}>{\raggedright}p{0.46\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}@{}}
+% \toprule
+% In this document & Lean declaration & Location \\ \midrule
+% \cref{lem:foo} & \lean{MoserTrick.foo} & \lean{Flow/Foo.lean:21} \\
+% \bottomrule
+% \end{longtable}}
+
+\end{document}

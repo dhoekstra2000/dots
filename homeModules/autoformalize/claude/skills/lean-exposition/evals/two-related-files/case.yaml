@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: two-related-files
+expected_outcome: |
+  A compiled LaTeX document covering every declaration of CompOp.lean and Equation.lean, with technical API lemmas relegated to the appendix, an overview with the dependency structure across the two files, faithful statements, textbook-style proofs, and a detailed appendix.

@@ -6,6 +6,19 @@ let
     rev = "3f913c66251b8712bb58e6ce83a453fa96e3f94f";
     hash = "sha256-6aPUpLW61XAvZ2+yLY9RhY1/N5zlQtBE3Em/PBANuoc=";
   };
+  claudeUsageLog = pkgs.writeShellScriptBin "claude-usage-log" ''
+exec ${pkgs.python3}/bin/python3 ${./claude/claude_usage_log.py} "$@"
+'';
+  hook = mode: [
+    {
+      hooks = [
+        {
+          type = "command";
+          command =  "${claudeUsageLog}/bin/claude-usage-log ${mode}";
+        }
+      ];
+    }
+  ];
 in
 {
   options = {
@@ -20,7 +33,8 @@ in
         ripgrep
         poppler-utils
         lean-lsp-mcp
-        python3
+        (python3.withPackages (p: with p; [ pyyaml ]))
+        claudeUsageLog
       ];
 
       programs.vscodium = {
@@ -41,7 +55,15 @@ in
           args    = [ ];
         };
         plugins.lean4 = "${lean4-skills}/plugins/lean4";
-        skills.autoformalize = ./claude/skills/autoformalize;
+        skills = {
+          autoformalize = ./claude/skills/autoformalize;
+          lean-exposition = ./claude/skills/lean-exposition;
+        };
+        settings.hooks = {
+          UserPromptSubmit = hook "start";
+          Stop = hook "stop";
+          SubagentStop = hook "subagent";
+        };
       };
     };
 }
