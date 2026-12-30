@@ -12,6 +12,7 @@
       diction
       ripgrep
       fd
+      nixd
     ];
     
     programs.emacs = {

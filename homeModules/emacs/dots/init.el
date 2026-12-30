@@ -421,3 +421,15 @@
   (flycheck-chktex-extra-flags '("-n3"))
   :config
   (add-hook 'after-init-hook #'global-flycheck-mode))
+
+
+(use-package eglot
+  :config
+  (add-hook 'prog-mode-hook
+	    (lambda ()
+	      (add-hook 'before-save-hook 'eglot-format nil t)))
+  (dolist (mode '((nix-mode . ("nixd"))))
+    (add-to-list 'eglot-server-programs mode)))
+
+(provide 'init)
+;;; init.el ends here
