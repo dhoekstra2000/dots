@@ -52,6 +52,7 @@
   };
 
   my-emacs.enable = true;
+  my-autoformalize.enable = true;
   
   programs.vscodium = {
     enable = true;
